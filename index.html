@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ayush Customized Gifts & Prints Store</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --blue:#1d4ed8;--blue2:#2563eb;--green:#16a34a;--green2:#22c55e;
+    --dark:#0f172a;--card:#f8fafc;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;
+  }
+  body{font-family:'Segoe UI',sans-serif;background:#fff;color:var(--text);scroll-behavior:smooth}
+  a{text-decoration:none;color:inherit}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .logo-icon{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#1e40af);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;box-shadow:0 2px 10px rgba(29,78,216,0.3)}
+  .logo-text{font-weight:900;font-size:14px;color:var(--blue);line-height:1.2}
+  .logo-sub{font-size:11px;color:var(--muted)}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;transition:all 0.2s}
+  .nav-links a:hover{background:#eff6ff;color:var(--blue)}
+  .nav-right{display:flex;gap:8px;align-items:center}
+  .btn-wa{background:var(--green);color:#fff;padding:8px 16px;border-radius:50px;font-size:13px;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+  .btn-wa:hover{background:#15803d;transform:scale(1.03)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;display:block;transition:all 0.3s}
+  .mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:998;padding:12px 0;box-shadow:0 8px 30px rgba(0,0,0,0.1)}
+  .mobile-menu a{display:block;padding:12px 24px;font-size:14px;font-weight:500;border-bottom:1px solid #f1f5f9}
+  .mobile-menu a:hover{background:#eff6ff;color:var(--blue)}
+  .mobile-btns{display:flex;gap:10px;padding:14px 20px}
+  .mobile-btns a,.mobile-btns button{flex:1;text-align:center;padding:10px;border-radius:50px;font-size:13px;font-weight:600;border:none;cursor:pointer}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#2563eb 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 16px;border-radius:50px;font-size:12px;font-weight:600;margin-bottom:20px;letter-spacing:1px}
+  .hero h1{font-size:clamp(28px,6vw,56px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:16px;text-shadow:0 2px 20px rgba(0,0,0,0.2)}
+  .hero h1 span{color:#fbbf24}
+  .hero p{font-size:clamp(14px,2.5vw,18px);color:rgba(255,255,255,0.85);max-width:600px;margin:0 auto 32px;line-height:1.7}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:#fbbf24;color:#1e293b;padding:14px 28px;border-radius:50px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(251,191,36,0.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(251,191,36,0.5)}
+  .btn-outline{background:transparent;color:#fff;padding:14px 28px;border-radius:50px;font-weight:600;font-size:15px;border:2px solid rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s}
+  .btn-outline:hover{background:rgba(255,255,255,0.15);border-color:#fff}
+  .hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:48px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.2)}
+  .stat{text-align:center}
+  .stat-num{font-size:28px;font-weight:900;color:#fbbf24}
+  .stat-label{font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px}
+
+  /* SECTIONS */
+  section{padding:70px 20px}
+  .container{max-width:1100px;margin:0 auto}
+  .section-badge{display:inline-block;background:#eff6ff;color:var(--blue);padding:5px 14px;border-radius:50px;font-size:12px;font-weight:700;margin-bottom:12px;letter-spacing:0.5px}
+  .section-title{font-size:clamp(22px,4vw,36px);font-weight:900;color:var(--dark);margin-bottom:10px}
+  .section-sub{color:var(--muted);font-size:15px;max-width:550px;line-height:1.6}
+  .section-head{margin-bottom:44px}
+
+  /* ABOUT */
+  .about{background:#f8fafc}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about-card{background:#fff;border-radius:20px;padding:32px;box-shadow:0 4px 24px rgba(0,0,0,0.06);border:1px solid var(--border)}
+  .about-icon{width:56px;height:56px;background:#eff6ff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+  .about-card h3{font-weight:700;font-size:17px;margin-bottom:8px}
+  .about-card p{color:var(--muted);font-size:14px;line-height:1.6}
+  .about-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .about-info h2{font-size:clamp(20px,3vw,30px);font-weight:900;margin-bottom:14px}
+  .about-info p{color:var(--muted);line-height:1.7;margin-bottom:16px;font-size:15px}
+  .about-highlight{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#eff6ff;border-radius:12px;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--blue)}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+  .service-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;transition:all 0.2s;cursor:default}
+  .service-card:hover{border-color:var(--blue2);box-shadow:0 6px 24px rgba(37,99,235,0.12);transform:translateY(-3px)}
+  .service-icon{font-size:30px;margin-bottom:10px}
+  .service-name{font-weight:700;font-size:13px;margin-bottom:4px}
+  .service-desc{color:var(--muted);font-size:11px;line-height:1.5}
+
+  /* PRODUCTS */
+  .products{background:#f8fafc}
+  .filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .filter-tab{padding:7px 16px;border-radius:50px;font-size:13px;font-weight:600;border:1px solid var(--border);background:#fff;cursor:pointer;transition:all 0.2s;color:var(--muted)}
+  .filter-tab.active,.filter-tab:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .product-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border);transition:all 0.25s;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+  .product-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,0.1)}
+  .product-img{background:linear-gradient(135deg,#eff6ff,#dbeafe);height:140px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+  .product-badge{position:absolute;top:10px;right:10px;background:#fbbf24;color:#1e293b;font-size:10px;font-weight:700;padding:3px 8px;border-radius:50px}
+  .product-body{padding:16px}
+  .product-cat{font-size:11px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+  .product-name{font-weight:800;font-size:15px;margin-bottom:6px}
+  .product-desc{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:14px}
+  .product-footer{display:flex;align-items:center;justify-content:space-between}
+  .product-price{font-size:20px;font-weight:900;color:var(--blue)}
+  .product-price span{font-size:12px;color:var(--muted);font-weight:400}
+  .btn-order{background:var(--green);color:#fff;padding:8px 16px;border-radius:50px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px}
+  .btn-order:hover{background:#15803d;transform:scale(1.04)}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+  .gallery-item{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:16px;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);transition:all 0.2s;cursor:default}
+  .gallery-item:hover{transform:scale(1.03);box-shadow:0 8px 28px rgba(37,99,235,0.15)}
+  .gallery-item span:first-child{font-size:42px}
+  .gallery-item span:last-child{font-size:12px;font-weight:600;color:var(--blue)}
+
+  /* REVIEWS */
+  .reviews{background:#f8fafc}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .review-card{background:#fff;border-radius:18px;padding:24px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+  .review-stars{color:#fbbf24;font-size:16px;margin-bottom:10px}
+  .review-text{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:14px;font-style:italic}
+  .review-author{font-weight:700;font-size:14px}
+  .review-loc{font-size:12px;color:var(--muted)}
+
+  /* FAQ */
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq-item{border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .faq-q{padding:18px 20px;font-weight:700;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff;transition:background 0.2s}
+  .faq-q:hover{background:#eff6ff}
+  .faq-q .arrow{transition:transform 0.3s;font-size:16px}
+  .faq-a{padding:0 20px;font-size:14px;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:all 0.3s}
+  .faq-a.open{max-height:200px;padding:0 20px 18px}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(135deg,#1e3a8a,#1d4ed8)}
+  .contact .section-title,.contact .section-sub,.contact .section-badge{color:#fff}
+  .contact .section-badge{background:rgba(255,255,255,0.15);color:#fff}
+  .contact .section-sub{color:rgba(255,255,255,0.8)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contact-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:18px;padding:22px;display:flex;align-items:center;gap:16px;margin-bottom:14px;transition:all 0.2s;cursor:pointer}
+  .contact-card:hover{background:rgba(255,255,255,0.18)}
+  .contact-icon{width:48px;height:48px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .contact-card-label{color:rgba(255,255,255,0.7);font-size:12px;margin-bottom:2px}
+  .contact-card-value{color:#fff;font-weight:700;font-size:15px}
+  .contact-form{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:28px}
+  .form-title{color:#fff;font-weight:800;font-size:18px;margin-bottom:20px}
+  .form-input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.1);color:#fff;font-size:14px;margin-bottom:12px;outline:none;transition:all 0.2s}
+  .form-input::placeholder{color:rgba(255,255,255,0.5)}
+  .form-input:focus{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.15)}
+  textarea.form-input{resize:vertical;min-height:100px}
+  .btn-send{width:100%;background:#22c55e;color:#fff;padding:14px;border-radius:12px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:all 0.2s}
+  .btn-send:hover{background:#16a34a;transform:translateY(-1px)}
+
+  /* FOOTER */
+  footer{background:var(--dark);color:rgba(255,255,255,0.7);padding:40px 20px 20px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:32px}
+  .footer-brand h3{color:#fff;font-size:18px;font-weight:900;margin-bottom:8px}
+  .footer-brand p{font-size:13px;line-height:1.7}
+  .footer-col h4{color:#fff;font-weight:700;font-size:14px;margin-bottom:14px}
+  .footer-col a{display:block;font-size:13px;margin-bottom:8px;transition:color 0.2s}
+  .footer-col a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;text-align:center;font-size:12px}
+
+  /* FLOAT */
+  .float-wa{position:fixed;bottom:80px;right:20px;z-index:997;width:54px;height:54px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 20px rgba(34,197,94,0.4);transition:all 0.2s;animation:pulse 2s infinite}
+  .float-wa:hover{transform:scale(1.1)}
+  .scroll-top{position:fixed;bottom:20px;right:20px;z-index:997;width:42px;height:42px;background:var(--blue);color:#fff;border-radius:50%;border:none;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(29,78,216,0.3);transition:all 0.2s}
+  .scroll-top:hover{background:#1e40af}
+  @keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(34,197,94,0.4)}50%{box-shadow:0 4px 30px rgba(34,197,94,0.7)}}
+
+  /* TOAST */
+  #toast{position:fixed;top:20px;right:20px;z-index:9999;background:#16a34a;color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;display:none;box-shadow:0 4px 20px rgba(0,0,0,0.2);animation:slideIn 0.3s ease}
+  @keyframes slideIn{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .about-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .btn-wa{display:none}
+    .hamburger{display:flex}
+    .about-cards{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .hero-stats{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast">✅ Message sent! We'll contact you on WhatsApp.</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="scrollTo(0,0)">
+    <div class="logo-icon">A</div>
+    <div>
+      <div class="logo-text">AYUSH GIFTS</div>
+      <div class="logo-sub">& Prints Store</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-wa" onclick="openWA('General Enquiry','—')">💬 WhatsApp</button>
+    <button class="hamburger" onclick="toggleMenu()" id="ham">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#faq" onclick="closeMenu()">FAQ</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <div class="mobile-btns">
+    <button onclick="openWA('General Enquiry','—');closeMenu()" style="background:#16a34a;color:#fff">💬 WhatsApp</button>
+    <a href="tel:9219658619" style="background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50px;font-size:13px;font-weight:600">📞 Call</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-badge">⭐ Dehradun's #1 Gift Store</div>
+    <h1>Customized <span>Gifts & Prints</span><br/>That Tell Your Story</h1>
+    <p>From personalized mugs to LED frames, t-shirts to visiting cards — we bring your memories and ideas to life with premium quality printing.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🛍️ Shop Now</button>
+      <button class="btn-outline" onclick="openWA('General Enquiry','—')">💬 Chat on WhatsApp</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">26+</div><div class="stat-label">Services</div></div>
+      <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat"><div class="stat-num">24hr</div><div class="stat-label">Fast Delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-info">
+        <div class="section-badge">🏪 About Us</div>
+        <h2 class="section-title">Your One-Stop Shop for Customized Gifts</h2>
+        <p>AYUSH CUSTOMIZED GIFTS & PRINTS STORE is your go-to destination in Dehradun for premium quality customized gifts, professional printing, and creative solutions.</p>
+        <p>From individual orders to bulk corporate gifting — we handle everything with care, quality, and speed.</p>
+        <div class="about-highlight">📍 Serving Dehradun, Haridwar, Rishikesh & Roorkee</div>
+        <div class="about-highlight">⏰ Open 7 Days: 9 AM – 9 PM</div>
+        <div class="about-highlight">🚚 Fast 24–48 Hour Delivery</div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-icon">🎁</div>
+          <h3>Unique Gifts</h3>
+          <p>Personalized products for every occasion — birthdays, anniversaries, corporate events.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🖨️</div>
+          <h3>Pro Printing</h3>
+          <p>High-resolution printing on mugs, t-shirts, frames, banners and more.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">💰</div>
+          <h3>Best Prices</h3>
+          <p>Competitive pricing with special bulk discounts for corporate orders.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>Most orders ready within 24–48 hours. Rush delivery available.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-badge">🛠️ What We Offer</div>
+      <h2 class="section-title">26+ Services Under One Roof</h2>
+      <p class="section-sub">Everything from photo printing to government form filling — we've got you covered.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-badge">🛍️ Our Products</div>
+      <h2 class="section-title">Popular Products</h2>
+      <p class="section-sub">Choose from our best-selling customized products. Order directly on WhatsApp!</p>
+    </div>
+    <div class="filter-tabs" id="filterTabs"></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-badge">🖼️ Our Work</div>
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-sub">A glimpse of our work — quality you can see.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-badge">⭐ Reviews</div>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-sub">Real feedback from our happy customers across Uttarakhand.</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head" style="text-align:center">
+      <div class="section-badge">❓ FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub" style="margin:0 auto">Everything you need to know before placing your order.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-badge">📞 Contact Us</div>
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-sub">Place an order, ask a question, or just say hello. We respond fast!</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-card" onclick="openWA('General Enquiry','—')">
+          <div class="contact-icon">💬</div>
+          <div><div class="contact-card-label">WhatsApp (Fastest)</div><div class="contact-card-value">+91 92196 58619</div></div>
+        </div>
+        <div class="contact-card" onclick="window.location='tel:9219658619'">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-card-label">Call Us</div><div class="contact-card-value">+91 92196 58619</div></div>
+        </div>
+        <div class="contact-card" onclick="window.location='mailto:omframeandprinting@gmail.com'">
+          <div class="contact-icon">📧</div>
+          <div><div class="contact-card-label">Email</div><div class="contact-card-value">omframeandprinting@gmail.com</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">⏰</div>
+          <div><div class="contact-card-label">Business Hours</div><div class="contact-card-value">Mon–Sun: 9 AM – 9 PM</div></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Send us a Message</div>
+        <input class="form-input" id="fName" placeholder="Your Name" type="text"/>
+        <input class="form-input" id="fPhone" placeholder="Phone Number" type="tel"/>
+        <input class="form-input" id="fProduct" placeholder="Product / Service you need" type="text"/>
+        <textarea class="form-input" id="fMsg" placeholder="Your message..."></textarea>
+        <button class="btn-send" onclick="sendEnquiry()">💬 Send via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🎁 AYUSH GIFTS & PRINTS</h3>
+        <p>Dehradun's trusted customized gifts and printing store. Premium quality, fast delivery, best prices.</p>
+        <p style="margin-top:10px">📞 +91 92196 58619<br/>📧 omframeandprinting@gmail.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Top Products</h4>
+        <a href="#products">Customized Mugs</a>
+        <a href="#products">Photo Frames</a>
+        <a href="#products">T-Shirt Printing</a>
+        <a href="#products">LED Frames</a>
+        <a href="#products">Visiting Cards</a>
+        <a href="#products">Flex Banners</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Ayush Customized Gifts & Prints Store. Made with ❤️ in Dehradun.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<a class="float-wa" href="https://wa.me/919219658619" target="_blank">💬</a>
+<button class="scroll-top" id="scrollTop" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const WA = "9219658619";
+
+const SERVICES = [
+  {i:"📷",n:"Photo Printing",d:"High-quality prints in all sizes"},
+  {i:"🪪",n:"Passport Photos",d:"Instant passport & visa photos"},
+  {i:"🖼️",n:"Photo Frames",d:"Custom frames for every memory"},
+  {i:"🎨",n:"Resin Art",d:"Handcrafted resin masterpieces"},
+  {i:"🎁",n:"Customized Gifts",d:"Unique gifts for every occasion"},
+  {i:"🫖",n:"Mug Printing",d:"Photo & magic mugs"},
+  {i:"👕",n:"T-Shirt Printing",d:"Custom prints on premium fabric"},
+  {i:"📱",n:"Mobile Covers",d:"All models, vibrant prints"},
+  {i:"🛋️",n:"Cushion Printing",d:"Personalized home décor"},
+  {i:"💳",n:"Visiting Cards",d:"Professional business cards"},
+  {i:"🖥️",n:"Flex Banner",d:"High-res banner printing"},
+  {i:"🏷️",n:"Sticker Printing",d:"Custom stickers for any use"},
+  {i:"💒",n:"Wedding Cards",d:"Elegant invitation cards"},
+  {i:"🖨️",n:"Colour Printing",d:"Vivid full-colour documents"},
+  {i:"📄",n:"B&W Printing",d:"Fast black & white printing"},
+  {i:"🗎",n:"Xerox / Lamination",d:"Copies & lamination services"},
+  {i:"📚",n:"Spiral Binding",d:"Neat document binding"},
+  {i:"🎨",n:"Logo & Graphic Design",d:"Creative visual identity"},
+  {i:"📑",n:"Resume / CV Design",d:"Professional ATS-ready CVs"},
+  {i:"🔍",n:"Document Scanning",d:"High-res digital scans"},
+  {i:"🌐",n:"Online Form Filling",d:"Government & general forms"},
+  {i:"🚂",n:"Train Ticket Help",d:"IRCTC booking assistance"},
+  {i:"🚌",n:"Bus Ticket Help",d:"Online bus ticket booking"},
+  {i:"✈️",n:"Flight Tickets",d:"Domestic & international"},
+  {i:"🏛️",n:"Govt. Schemes",d:"PM Kisan, Aadhaar & more"},
+  {i:"⬜",n:"QR Code Printing",d:"Custom QR codes for business"},
+];
+
+const PRODUCTS = [
+  {id:1,name:"Customized Mug",price:199,cat:"Mugs",desc:"Personalized ceramic mug with your photo or text.",img:"🫖",featured:true},
+  {id:2,name:"Magic Mug",price:299,cat:"Mugs",desc:"Color-changing magic mug — reveals your photo when hot!",img:"☕",featured:true},
+  {id:3,name:"Photo Frame",price:249,cat:"Frames",desc:"High-quality photo frame with customized printing.",img:"🖼️",featured:true},
+  {id:4,name:"Customized T-Shirt",price:399,cat:"Apparel",desc:"Premium cotton t-shirt with your custom print.",img:"👕",featured:true},
+  {id:5,name:"Mobile Cover",price:199,cat:"Accessories",desc:"Durable custom printed cover for all phone models.",img:"📱",featured:false},
+  {id:6,name:"Customized Cushion",price:299,cat:"Home Decor",desc:"Soft cushion with personalized photo print.",img:"🛋️",featured:false},
+  {id:7,name:"Keychain",price:99,cat:"Accessories",desc:"Custom photo or name keychain.",img:"🔑",featured:false},
+  {id:8,name:"LED Frame",price:499,cat:"Frames",desc:"Glowing LED photo frame for stunning display.",img:"💡",featured:true},
+  {id:9,name:"Resin Art",price:299,cat:"Resin Art",desc:"Handcrafted resin art with embedded photos.",img:"🎨",featured:false},
+  {id:10,name:"Passport Photos",price:50,cat:"Photo Printing",desc:"Instant passport-size photos with proper dimensions.",img:"📷",featured:false},
+  {id:11,name:"Visiting Cards",price:199,cat:"Print",desc:"Professional visiting cards (100 pcs). Premium finish.",img:"📇",featured:false},
+  {id:12,name:"Flex Banner",price:25,cat:"Print",desc:"High-resolution flex banner. Price per sq. ft.",img:"📋",featured:false},
+  {id:13,name:"Resume Design",price:99,cat:"Digital",desc:"Professional resume with ATS-friendly formatting.",img:"📄",featured:false},
+];
+
+const REVIEWS = [
+  {name:"Priya Sharma",rating:5,text:"Excellent quality mugs! Got them for my office team and everyone loved it. Super fast delivery!",loc:"Dehradun"},
+  {name:"Rohit Verma",rating:5,text:"Best customized gifts shop in the area. The LED frame for my wife's birthday was stunning!",loc:"Haridwar"},
+  {name:"Anita Singh",rating:5,text:"Very professional service. My visiting cards came out perfectly. Will definitely order again!",loc:"Rishikesh"},
+  {name:"Suresh Kumar",rating:4,text:"Great quality t-shirt printing. Colors are vibrant and fabric is comfortable. Highly recommended!",loc:"Roorkee"},
+  {name:"Meena Patel",rating:5,text:"The resin art products are absolutely beautiful. Unique gifts I couldn't find anywhere else.",loc:"Dehradun"},
+];
+
+const GALLERY = [
+  {title:"Custom Mugs",emoji:"🫖",cat:"Mugs"},
+  {title:"Photo Frames",emoji:"🖼️",cat:"Frames"},
+  {title:"T-Shirt Prints",emoji:"👕",cat:"Apparel"},
+  {title:"Resin Art",emoji:"🎨",cat:"Resin"},
+  {title:"Mobile Covers",emoji:"📱",cat:"Accessories"},
+  {title:"LED Frames",emoji:"💡",cat:"Frames"},
+  {title:"Cushion Prints",emoji:"🛋️",cat:"Home"},
+  {title:"Visiting Cards",emoji:"📇",cat:"Print"},
+  {title:"Custom Keychains",emoji:"🔑",cat:"Accessories"},
+];
+
+const FAQS = [
+  {q:"What is the minimum order quantity?",a:"Most products have no minimum — you can order even a single piece. Bulk orders get special pricing."},
+  {q:"How long does delivery take?",a:"Standard orders ready in 24–48 hours. Bulk orders 3–5 business days. We confirm on WhatsApp."},
+  {q:"How do I place an order?",a:"Click 'Order on WhatsApp' on any product. Share your requirements, photos, and finalize directly."},
+  {q:"What payment methods do you accept?",a:"All UPI payments — Google Pay, PhonePe, Paytm, and bank transfer. Small advance to confirm order."},
+  {q:"Can I send my own photo or design?",a:"Absolutely! Share via WhatsApp. We also offer in-store design assistance."},
+  {q:"What file format for photo printing?",a:"High-res JPG, PNG, or PDF (minimum 300 DPI). Share directly via WhatsApp."},
+  {q:"Do you offer home delivery?",a:"Yes, local delivery available. Outstation orders shipped via courier. Charges apply by location."},
+  {q:"Can I get a sample for bulk orders?",a:"Yes, we provide a sample piece for approval before full production."},
+  {q:"What are your business hours?",a:"Monday to Sunday, 9 AM to 9 PM. WhatsApp orders anytime — we respond during hours."},
+  {q:"Do you do design if I don't have one?",a:"Yes! In-house designers for logos, visiting cards, resumes, and more. Just ask on WhatsApp."},
+];
+
+// Render Services
+document.getElementById('servicesGrid').innerHTML = SERVICES.map(s=>`
+  <div class="service-card">
+    <div class="service-icon">${s.i}</div>
+    <div class="service-name">${s.n}</div>
+    <div class="service-desc">${s.d}</div>
+  </div>`).join('');
+
+// Render Products
+let activeFilter = 'All';
+const cats = ['All',...new Set(PRODUCTS.map(p=>p.cat))];
+document.getElementById('filterTabs').innerHTML = cats.map(c=>`
+  <button class="filter-tab ${c==='All'?'active':''}" onclick="filterProducts('${c}',this)">${c}</button>`).join('');
+
+function filterProducts(cat, btn){
+  activeFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat==='All' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===cat);
+  renderProducts(filtered);
+}
+
+function renderProducts(list){
+  document.getElementById('productsGrid').innerHTML = list.map(p=>`
+    <div class="product-card">
+      <div class="product-img">
+        <span style="font-size:56px">${p.img}</span>
+        ${p.featured?'<span class="product-badge">⭐ Featured</span>':''}
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">₹${p.price}<span> onwards</span></div>
+          <button class="btn-order" onclick="openWA('${p.name}','${p.price}')">💬 Order</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+renderProducts(PRODUCTS);
+
+// Render Gallery
+document.getElementById('galleryGrid').innerHTML = GALLERY.map(g=>`
+  <div class="gallery-item">
+    <span>${g.emoji}</span>
+    <span>${g.title}</span>
+  </div>`).join('');
+
+// Render Reviews
+document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(r=>`
+  <div class="review-card">
+    <div class="review-stars">${'⭐'.repeat(r.rating)}</div>
+    <div class="review-text">"${r.text}"</div>
+    <div class="review-author">${r.name}</div>
+    <div class="review-loc">📍 ${r.loc}</div>
+  </div>`).join('');
+
+// Render FAQ
+document.getElementById('faqList').innerHTML = FAQS.map((f,i)=>`
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(${i})">
+      <span>${f.q}</span>
+      <span class="arrow" id="arr${i}">▼</span>
+    </div>
+    <div class="faq-a" id="faq${i}">${f.a}</div>
+  </div>`).join('');
+
+function toggleFaq(i){
+  const el = document.getElementById('faq'+i);
+  const arr = document.getElementById('arr'+i);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.arrow').forEach(a=>a.style.transform='rotate(0deg)');
+  if(!isOpen){ el.classList.add('open'); arr.style.transform='rotate(180deg)'; }
+}
+
+// WhatsApp
+function openWA(product, price){
+  const msg = encodeURIComponent(`Hello AYUSH CUSTOMIZED GIFTS & PRINTS STORE 👋\n\nI would like to order:\n\n🛍️ *Product:* ${product}\n💰 *Price:* ₹${price}\n\nPlease guide me on customization and payment.`);
+  window.open(`https://wa.me/91${WA}?text=${msg}`,'_blank');
+}
+
+// Mobile Menu
+function toggleMenu(){
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display==='block' ? 'none' : 'block';
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').style.display='none';
+}
+
+// Contact Form
+function sendEnquiry(){
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const product = document.getElementById('fProduct').value.trim();
+  const msg = document.getElementById('fMsg').value.trim();
+  if(!name||!phone){alert('Please enter your name and phone number.');return;}
+  const wa = encodeURIComponent(`Hello! New enquiry from website:\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n🛍️ *Product:* ${product||'Not specified'}\n💬 *Message:* ${msg||'No message'}`);
+  window.open(`https://wa.me/91${WA}?text=${wa}`,'_blank');
+  const t = document.getElementById('toast');
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',3000);
+}
+
+// Scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('scrollTop').style.display = window.scrollY>300?'flex':'none';
+});
+</script>
+</body>
+</html>
